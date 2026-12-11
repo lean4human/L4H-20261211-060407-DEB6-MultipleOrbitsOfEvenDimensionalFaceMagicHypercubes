@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix a ring $R$, a nonnegative integer $m$, and a subset $E\\subseteq R$ with $|E|=2^n$, where $n=2m$. Which such sets $E$ admit more than one $W(B_n)$-orbit of face-magic hypercubes with entry set $E$?",
+      "id": "domain-and-cardinality",
+      "lean_fragment": "∀ (R : Type*) [Ring R],\n    letI : DecidableEq R := Classical.decEq R\n    ∀ (m : ℕ) (E : Finset R),\n      let n : ℕ := 2 * m\n      E.card = 2 ^ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $[n]=\\{1,\\ldots,n\\}$ and label its subsets bijectively by $E$.",
+      "id": "labeling",
+      "lean_fragment": "let hasEntries (f : Vertex → R) : Prop :=\n          Function.Injective f ∧ Finset.univ.image f = E",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A labeling $f$ is face-magic if there is a common sum $C\\in R$ such that\n$$f(S)+f(S\\cup\\{i\\})+f(S\\cup\\{j\\})+f(S\\cup\\{i,j\\})=C$$\nfor every $S\\subseteq[n]$ and all distinct $i,j\\in[n]\\setminus S$.",
+      "id": "common-face-sum",
+      "lean_fragment": "let faceMagic (f : Vertex → R) : Prop :=\n          ∃ C : R, ∀ (S : Vertex) (i j : Fin n),\n            i ∉ S → j ∉ S → i ≠ j →\n              f S + f (insert i S) + f (insert j S) + f (insert i (insert j S)) = C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The action of $W(B_n)$ reindexes the vertices by permutations of the coordinates and independent coordinate flips. In subset notation a reindexing has the form $S\\mapsto \\sigma(S)\\mathbin{\\triangle} U$ for a permutation $\\sigma$ of $[n]$ and a subset $U\\subseteq[n]$, where $\\triangle$ denotes symmetric difference.",
+      "id": "ordinary-cube-orbit",
+      "lean_fragment": "let sameOrbit (f g : Vertex → R) : Prop :=\n          ∃ (t : Vertex) (σ : Equiv.Perm (Fin n)),\n            ∀ S : Vertex,\n              let U := S.map σ.toEmbedding\n              g S = f ((U \\ t) ∪ (t \\ U))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose any $a\\in E$. For $m>0$, take $B\\subseteq E\\setminus\\{a\\}$ with $|B|=n$ and take a candidate sum $C=a+x+y+z$ with distinct $x,y\\in B$ and $z\\in E\\setminus(\\{a\\}\\cup B)$.",
+      "id": "anchor-and-candidate-sum",
+      "lean_fragment": "let admissible (B : Finset R) (C : R) : Prop :=\n          B ⊆ E ∧ a ∉ B ∧ B.card = n ∧\n            (∃ x ∈ B, ∃ y ∈ B, ∃ z ∈ E,\n              x ≠ y ∧ z ≠ a ∧ z ∉ B ∧ C = a + x + y + z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Retain the pair $(B,C)$ exactly when\n$$\\left\\{(-1)^{|T|}\\left((1-|T|)a-\\sum_{t\\in T}t+\\left\\lfloor |T|/2\\right\\rfloor C\\right): T\\subseteq B\\right\\}=E.$$",
+      "id": "subset-reconstruction",
+      "lean_fragment": "let value (C : R) (T : Finset R) : R :=\n          (-1 : R) ^ T.card *\n            ((1 - (T.card : R)) * a - Finset.sum T (fun x => x) +\n              ((T.card / 2 : ℕ) : R) * C)\n        let admissible (B : Finset R) (C : R) : Prop :=\n          B ⊆ E ∧ a ∉ B ∧ B.card = n ∧\n            (∃ x ∈ B, ∃ y ∈ B, ∃ z ∈ E,\n              x ≠ y ∧ z ≠ a ∧ z ∉ B ∧ C = a + x + y + z) ∧\n            B.powerset.image (value C) = E",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entries admit more than one orbit if and only if $m>0$ and at least two distinct pairs are retained. In dimension zero the single vertex has a unique labeling.",
+      "id": "classification-iff",
+      "lean_fragment": "(∃ f g : Vertex → R,\n          faceMagic f ∧ hasEntries f ∧ faceMagic g ∧ hasEntries g ∧ ¬ sameOrbit f g) ↔\n        (0 < m ∧ ∃ (B₁ B₂ : Finset R) (C₁ C₂ : R),\n          admissible B₁ C₁ ∧ admissible B₂ C₂ ∧ (B₁ ≠ B₂ ∨ C₁ ≠ C₂))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ring is unital, may be noncommutative, and may have any characteristic. The prescribed entries are distinct. Dimension zero is included.",
+      "id": "ring-and-boundaries",
+      "lean_fragment": "∀ (R : Type*) [Ring R],\n    letI : DecidableEq R := Classical.decEq R\n    ∀ (m : ℕ) (E : Finset R),\n      let n : ℕ := 2 * m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-957e4075ecac7f4bce831dafc03687ed03ca7c96",
+  "reading": {
+    "en": {
+      "contribution": "The proposed statement turns the classification into a finite test. Fix any anchor entry, enumerate sets of neighboring entries and candidate common face sums, and reconstruct all entries by signed integer coefficients. It asserts that multiple ordinary cube orbits exist exactly when at least two distinct candidates survive the image test. The zero-dimensional case has a unique labeling.",
+      "credit": "Manjul Bhargava posed the original question in the first arXiv version of his 2026 paper, Section Six, subsection Two, opening question of the second item on printed page twenty-nine. His Example Twenty-Five supplies a multiple-orbit example. The integral reconstruction is credited to the TrureTuring formalization of the separate face-magic module question. The present entry-set orbit criterion still lacks a fixed complete Lean proof.",
+      "motivation": "Bhargava asks which prescribed sets of distinct ring entries give more than one symmetry orbit of an even-dimensional face-magic hypercube. Example Twenty-Five exhibits an additional orbit in characteristic seventeen. An entry-based criterion must distinguish the ordinary symmetries of the cube while accommodating every unital ring.",
+      "statement": "Fix a ring $R$, a nonnegative integer $m$, and a subset $E\\subseteq R$ with $|E|=2^n$, where $n=2m$. Which such sets $E$ admit more than one $W(B_n)$-orbit of face-magic hypercubes with entry set $E$?\n\nWrite $[n]=\\{1,\\ldots,n\\}$ and label its subsets bijectively by $E$. A labeling $f$ is face-magic if there is a common sum $C\\in R$ such that\n$$f(S)+f(S\\cup\\{i\\})+f(S\\cup\\{j\\})+f(S\\cup\\{i,j\\})=C$$\nfor every $S\\subseteq[n]$ and all distinct $i,j\\in[n]\\setminus S$. The action of $W(B_n)$ reindexes the vertices by permutations of the coordinates and independent coordinate flips. In subset notation a reindexing has the form $S\\mapsto \\sigma(S)\\mathbin{\\triangle} U$ for a permutation $\\sigma$ of $[n]$ and a subset $U\\subseteq[n]$, where $\\triangle$ denotes symmetric difference.\n\nProve the following criterion in terms of the entries. Choose any $a\\in E$. For $m>0$, take $B\\subseteq E\\setminus\\{a\\}$ with $|B|=n$ and take a candidate sum $C=a+x+y+z$ with distinct $x,y\\in B$ and $z\\in E\\setminus(\\{a\\}\\cup B)$. Retain the pair $(B,C)$ exactly when\n$$\\left\\{(-1)^{|T|}\\left((1-|T|)a-\\sum_{t\\in T}t+\\left\\lfloor |T|/2\\right\\rfloor C\\right): T\\subseteq B\\right\\}=E.$$\nThe entries admit more than one orbit if and only if $m>0$ and at least two distinct pairs are retained. In dimension zero the single vertex has a unique labeling.\n\nThe paper's parenthesis also mentions most-perfect hypercubes. Its completeness condition imposes the same sum on all antipodal pairs. For example, over the integers the entry set $\\{1,2,3,4\\}$ in dimension two gives three ordinary face-magic orbits, of which one satisfies that condition.",
+      "title": "Multiple symmetry orbits of even-dimensional face-magic hypercubes"
+    },
+    "zh": {
+      "contribution": "本命题将分类表述为有限条目判据。任取一个锚条目，枚举邻点条目集合和候选公共面和，以带符号的整数系数重建全部条目。当且仅当至少两个不同的候选数对通过像集检验时，普通立方体对称轨道多于一个。零维有唯一标记。",
+      "credit": "Manjul Bhargava 于二〇二六年论文的 arXiv 第一版第六节第二小节印刷第二十九页列表第二项首问提出原问题，并在例二十五给出多个轨道的实例。整数系数重建来自 TrureTuring 对独立面幻数组模结构问题的形式化。本题完整轨道判据尚无固定 Lean 解答。",
+      "motivation": "Bhargava 询问哪些由互异环元素组成的指定条目集能够产生多个偶维面幻超立方体的对称轨道。例二十五展示了特征十七中出现的额外轨道。分类须识别普通立方体的对称关系，并覆盖任意含幺环。",
+      "statement": "给定环 $R$、非负整数 $m$ 以及子集 $E\\subseteq R$，令 $n=2m$，并要求 $|E|=2^n$。哪些 $E$ 使得以 $E$ 为条目集的面幻超立方体在 $W(B_n)$ 的作用下有多个轨道？\n\n记 $[n]=\\{1,\\ldots,n\\}$，用 $E$ 的元素双射地标记 $[n]$ 的各子集。若存在共同的面和 $C\\in R$，使每个 $S\\subseteq[n]$ 和任意两个不同的 $i,j\\in[n]\\setminus S$ 均满足\n$$f(S)+f(S\\cup\\{i\\})+f(S\\cup\\{j\\})+f(S\\cup\\{i,j\\})=C,$$\n则称标记 $f$ 为面幻。群 $W(B_n)$ 通过坐标置换和逐坐标翻转作用于顶点。用子集表示时，顶点变换形如 $S\\mapsto \\sigma(S)\\mathbin{\\triangle} U$，其中 $\\sigma$ 为 $[n]$ 的一个置换，$U\\subseteq[n]$，$\\triangle$ 表示对称差。\n\n证明以下只依赖条目的判据。任取 $a\\in E$。当 $m>0$ 时，取 $B\\subseteq E\\setminus\\{a\\}$ 且 $|B|=n$，以 $C=a+x+y+z$ 为候选面和，其中 $x,y\\in B$ 互异，$z\\in E\\setminus(\\{a\\}\\cup B)$。恰在下式成立时保留 $(B,C)$：\n$$\\left\\{(-1)^{|T|}\\left((1-|T|)a-\\sum_{t\\in T}t+\\left\\lfloor |T|/2\\right\\rfloor C\\right): T\\subseteq B\\right\\}=E.$$\n存在多个轨道，当且仅当 $m>0$ 且保留了至少两个不同的数对。零维的唯一顶点只有一种标记。\n\n论文括注还提到最完美幻超立方体。其中的完全性要求每对反极顶点的条目有相同的配对和。例如在整数环中，二维条目集 $\\{1,2,3,4\\}$ 有三个通常的面幻轨道，其中一个满足完全性。",
+      "title": "偶维面幻超立方体的多轨道分类"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-060407-DEB6-MultipleOrbitsOfEvenDimensionalFaceMagicHypercubes",
+  "review_scope": {
+    "boundary_cases": "Dimension zero has a single vertex and a singleton required entry set, so all valid labelings coincide. Positive even dimension is at least two and has a common face sum determined by any geometric square. Integer coefficients and natural floor division make the formula meaningful in characteristic two.",
+    "correspondence": {
+      "conclusion": "The existence of two face-magic labelings with the same entry set in distinct ordinary cube symmetry orbits is equivalent to positive half-dimension and the existence of two distinct retained neighbor-set and face-sum pairs.",
+      "correspondence": "The positive-dimensional criterion classifies the requested entry sets via a finite additive image test. The anchor can be moved to the empty vertex by flips. After normalization only coordinate permutations preserve the anchor, and the reconstruction uses the actual neighbor entries and the uniquely determined face sum.",
+      "definitions": "Vertices are subsets of a finite coordinate set. A face-magic labeling has a common two-coordinate face sum, uses the prescribed entries bijectively, and is acted on by coordinate permutations and coordinate flips. The normalized candidate data consist of an unordered neighbor set and the common face sum.",
+      "hypotheses": "An arbitrary unital ring and nonnegative natural half-dimension are fixed, with the finite entry set having cardinality equal to the number of vertices. Every anchor belonging to the entry set is permitted. Neither division by two in the ring nor commutativity of multiplication is required.",
+      "reviewer": "site-review-eycj7zd-3i_jc-4cnGWwA9TZ65euVxqbde2pSsvipDo",
+      "scope": "The frozen target deliberately captures the face-magic opening question exactly as stated. The paper describes completeness of most-perfect hypercubes as associativity in subsection Five Two, and the frozen manuscript explains the distinction with the integer square example. The odd-dimensional question, the real subset-sum recovery questions, and the unrestricted module question have separate scopes and identifiers.",
+      "source_statement": "Bhargava, first arXiv version dated September twenty-second, 2026, printed page twenty-nine, Section Six subsection Two, second item opening question, asks which subsets of a ring of the prescribed size admit more than one ordinary cube symmetry orbit in even dimension."
+    },
+    "dependencies": "The target uses only Mathlib finite sets, finite permutations, ring arithmetic and explicit definitions. The fixed TrureTuring all-ring module structure theorem and its integral reconstruction supply auxiliary evidence, while a proof of the prescribed-entry orbit equivalence remains to be supplied.",
+    "domains": "All unital rings of arbitrary characteristic, including noncommutative rings with zero divisors, and every nonnegative even dimension with enough distinct ring elements to form the prescribed set.",
+    "nonvacuity": "The source Example Twenty-Five on pages twenty-seven through twenty-eight shows inequivalent face-magic tesseracts in characteristic seventeen with the same sixteen entries. The frozen manuscript also records the integer dimension-two example where three ordinary cube orbits exist.",
+    "preparer": "site-publication-957e4075ecac7f4bce831dafc03687ed03ca7c96",
+    "reviewer": "site-review-eycj7zd-3i_jc-4cnGWwA9TZ65euVxqbde2pSsvipDo",
+    "source_sha256": "72b5a97f910d45752ba1c464a3be1e617500651370ac7a909505288f8846e36f",
+    "target_digest": "8e50648cf4692f0860308dc2cf492f46e53eef84eb2c9617b75d6f2fa4423c88"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manjul Bhargava"
+    ],
+    "locator": "Section Six, subsection Two, opening question of the second item on printed page twenty-nine.",
+    "path": "README.md",
+    "prior_credit": "Manjul Bhargava posed the question and exhibited a case with more than one orbit in Example Twenty-Five. The subset test uses the integral reconstruction from the TrureTuring formalization of Bhargava’s separate module question.",
+    "revision": "957e4075ecac7f4bce831dafc03687ed03ca7c96",
+    "sha256": "72b5a97f910d45752ba1c464a3be1e617500651370ac7a909505288f8846e36f"
+  },
+  "source_digest": "72b5a97f910d45752ba1c464a3be1e617500651370ac7a909505288f8846e36f",
+  "sources": {
+    "README.md": {
+      "sha256": "72b5a97f910d45752ba1c464a3be1e617500651370ac7a909505288f8846e36f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type*) [Ring R],\n    letI : DecidableEq R := Classical.decEq R\n    ∀ (m : ℕ) (E : Finset R),\n      let n : ℕ := 2 * m\n      E.card = 2 ^ n →\n      ∀ (a : R), a ∈ E →\n        let Vertex := Finset (Fin n)\n        let faceMagic (f : Vertex → R) : Prop :=\n          ∃ C : R, ∀ (S : Vertex) (i j : Fin n),\n            i ∉ S → j ∉ S → i ≠ j →\n              f S + f (insert i S) + f (insert j S) + f (insert i (insert j S)) = C\n        let hasEntries (f : Vertex → R) : Prop :=\n          Function.Injective f ∧ Finset.univ.image f = E\n        let sameOrbit (f g : Vertex → R) : Prop :=\n          ∃ (t : Vertex) (σ : Equiv.Perm (Fin n)),\n            ∀ S : Vertex,\n              let U := S.map σ.toEmbedding\n              g S = f ((U \\ t) ∪ (t \\ U))\n        let value (C : R) (T : Finset R) : R :=\n          (-1 : R) ^ T.card *\n            ((1 - (T.card : R)) * a - Finset.sum T (fun x => x) +\n              ((T.card / 2 : ℕ) : R) * C)\n        let admissible (B : Finset R) (C : R) : Prop :=\n          B ⊆ E ∧ a ∉ B ∧ B.card = n ∧\n            (∃ x ∈ B, ∃ y ∈ B, ∃ z ∈ E,\n              x ≠ y ∧ z ≠ a ∧ z ∉ B ∧ C = a + x + y + z) ∧\n            B.powerset.image (value C) = E\n        (∃ f g : Vertex → R,\n          faceMagic f ∧ hasEntries f ∧ faceMagic g ∧ hasEntries g ∧ ¬ sameOrbit f g) ↔\n        (0 < m ∧ ∃ (B₁ B₂ : Finset R) (C₁ C₂ : R),\n          admissible B₁ C₁ ∧ admissible B₂ C₂ ∧ (B₁ ≠ B₂ ∨ C₁ ≠ C₂))\n",
+    "state": "preparing",
+    "target_digest": "8e50648cf4692f0860308dc2cf492f46e53eef84eb2c9617b75d6f2fa4423c88"
+  },
+  "target_id": "proposition"
+}
