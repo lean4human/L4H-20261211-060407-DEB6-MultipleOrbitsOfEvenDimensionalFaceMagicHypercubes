@@ -24,6 +24,30 @@
           "value": "用加法判据刻画哪些指定条目集能产生多个立方体对称轨道，覆盖所有偶维与任意环。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero has a single vertex and a singleton required entry set, so all valid labelings coincide. Positive even dimension is at least two and has a common face sum determined by any geometric square. Integer coefficients and natural floor division make the formula meaningful in characteristic two.",
+        "correspondence": {
+          "conclusion": "The existence of two face-magic labelings with the same entry set in distinct ordinary cube symmetry orbits is equivalent to positive half-dimension and the existence of two distinct retained neighbor-set and face-sum pairs.",
+          "correspondence": "The positive-dimensional criterion classifies the requested entry sets via a finite additive image test. The anchor can be moved to the empty vertex by flips. After normalization only coordinate permutations preserve the anchor, and the reconstruction uses the actual neighbor entries and the uniquely determined face sum.",
+          "definitions": "Vertices are subsets of a finite coordinate set. A face-magic labeling has a common two-coordinate face sum, uses the prescribed entries bijectively, and is acted on by coordinate permutations and coordinate flips. The normalized candidate data consist of an unordered neighbor set and the common face sum.",
+          "hypotheses": "An arbitrary unital ring and nonnegative natural half-dimension are fixed, with the finite entry set having cardinality equal to the number of vertices. Every anchor belonging to the entry set is permitted. Neither division by two in the ring nor commutativity of multiplication is required.",
+          "reviewer": "site-review-eycj7zd-3i_jc-4cnGWwA9TZ65euVxqbde2pSsvipDo",
+          "scope": "The frozen target deliberately captures the face-magic opening question exactly as stated. The paper describes completeness of most-perfect hypercubes as associativity in subsection Five Two, and the frozen manuscript explains the distinction with the integer square example. The odd-dimensional question, the real subset-sum recovery questions, and the unrestricted module question have separate scopes and identifiers.",
+          "source_statement": "Bhargava, first arXiv version dated September twenty-second, 2026, printed page twenty-nine, Section Six subsection Two, second item opening question, asks which subsets of a ring of the prescribed size admit more than one ordinary cube symmetry orbit in even dimension."
+        },
+        "dependencies": "The target uses only Mathlib finite sets, finite permutations, ring arithmetic and explicit definitions. The fixed TrureTuring all-ring module structure theorem and its integral reconstruction supply auxiliary evidence, while a proof of the prescribed-entry orbit equivalence remains to be supplied.",
+        "domains": "All unital rings of arbitrary characteristic, including noncommutative rings with zero divisors, and every nonnegative even dimension with enough distinct ring elements to form the prescribed set.",
+        "evidence": {
+          "audit_sha256": "ab48ec473c38bc4760fa571a58c3345ffdce70cb030c586a2c210c5d9529408d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "90d8d9d73eb6f5b17cf948a2b4d44fefe56b65018ccc739b22db1f5ea60d42bc"
+        },
+        "nonvacuity": "The source Example Twenty-Five on pages twenty-seven through twenty-eight shows inequivalent face-magic tesseracts in characteristic seventeen with the same sixteen entries. The frozen manuscript also records the integer dimension-two example where three ordinary cube orbits exist.",
+        "preparer": "site-publication-957e4075ecac7f4bce831dafc03687ed03ca7c96",
+        "reviewer": "site-review-eycj7zd-3i_jc-4cnGWwA9TZ65euVxqbde2pSsvipDo",
+        "source_sha256": "72b5a97f910d45752ba1c464a3be1e617500651370ac7a909505288f8846e36f",
+        "target_digest": "8e50648cf4692f0860308dc2cf492f46e53eef84eb2c9617b75d6f2fa4423c88"
+      },
       "source": {
         "authors": [
           "Manjul Bhargava"
@@ -34,7 +58,7 @@
         "revision": "957e4075ecac7f4bce831dafc03687ed03ca7c96",
         "sha256": "72b5a97f910d45752ba1c464a3be1e617500651370ac7a909505288f8846e36f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8e50648cf4692f0860308dc2cf492f46e53eef84eb2c9617b75d6f2fa4423c88"
     }
   }

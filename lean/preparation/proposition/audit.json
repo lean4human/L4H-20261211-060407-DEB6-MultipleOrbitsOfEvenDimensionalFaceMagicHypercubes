@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Natural half-dimension includes zero. For a ring with too few elements the corresponding cardinality hypothesis has no instance.",
+      "clause": "domain-and-cardinality",
+      "conclusion": "For each prescribed set of the required size the criterion must decide whether more than one ordinary symmetry orbit exists.",
+      "definitions": "A finite set of ring elements models the prescribed subset. Its required cardinality is the number of vertices of the ordinary Boolean cube.",
+      "dependencies": "The typeclass Ring provides a unit, additive inverses and associative multiplication. Classical decidable equality is used only for finite-set representations.",
+      "hypotheses": "The cardinality equality is the sole entry-set size hypothesis and the dimension is twice the natural half-dimension.",
+      "nonvacuity": "For the integers in dimension two a set of four distinct entries meets the hypothesis. The zero ring has the singleton case in dimension zero.",
+      "quantifiers": "The universal quantifiers range over every unital ring, every natural half-dimension and every finite set of that ring.",
+      "scope_and_credit": "Bhargava poses the given-ring and even-dimension question in Section Six, subsection Two, second item on printed page twenty-nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The vertex set has one element at dimension zero, so the prescribed singleton forces its unique labeling.",
+      "clause": "labeling",
+      "conclusion": "Each labeling on either side of the orbit comparison has exactly the given distinct entries.",
+      "definitions": "The coordinate type Fin n has n elements and Vertex is its finite-subset type. The image equality and injectivity express a bijection onto the prescribed entries.",
+      "dependencies": "The proof obligations use the full finite-set universe, its image, and ordinary function injectivity from Mathlib.",
+      "hypotheses": "The prescribed entry set has the same finite cardinality as the full vertex set. Every entry is used once by a valid labeling.",
+      "nonvacuity": "The four distinct integer entries in the dimensional-two example furnish labelings satisfying both conditions.",
+      "quantifiers": "Each labeling ranges over functions on every finite subset of the coordinate set, with no restricted subset of vertices.",
+      "scope_and_credit": "Equations One through Three on printed page eleven give the subset indexing. The second item on page twenty-nine specifies a set of entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension zero there are no choices of two coordinates and any face-sum witness suffices. Every positive even dimension has a face.",
+      "clause": "common-face-sum",
+      "conclusion": "Every such face has exactly the same sum, as required by the original definition of face-magic.",
+      "definitions": "The four terms are the vertices of a two-coordinate face, expressed by the base subset and the insertion of each coordinate and both coordinates.",
+      "dependencies": "Addition is commutative in a ring even when multiplication is noncommutative, so the orientation of the four face vertices is immaterial.",
+      "hypotheses": "Both coordinates are outside the base subset and distinct. Consequently each face has four distinct vertices.",
+      "nonvacuity": "In dimension two there is a single geometric square so every bijective labeling of four prescribed elements satisfies the common-face condition.",
+      "quantifiers": "One ring-valued sum is existentially chosen for the entire labeling, before quantification over every vertex and pair of coordinates.",
+      "scope_and_credit": "The definition is exactly the content of Bhargava equation Four on page twelve and matches the auxiliary upstream FaceMagic definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension zero the permutation and flip set are unique. In dimension two coordinate flips and swaps give the eight square symmetries.",
+      "clause": "ordinary-cube-orbit",
+      "conclusion": "Failure of this existential relation expresses distinct ordinary cube-symmetry orbits. The relation has the same orbit meaning under pullback or its inverse.",
+      "definitions": "Mapping a subset by a coordinate permutation then applying symmetric difference with the flip subset gives precisely coordinate permutations and independent bit flips.",
+      "dependencies": "The finite permutation embedding and symmetric difference implemented by two set differences and a union are all explicit in the frozen Lean definition.",
+      "hypotheses": "The group acts by bijections of the ordinary cube preserving two-coordinate faces. Both labelings under comparison must be face-magic with the same entries.",
+      "nonvacuity": "For four distinct entries in dimension two the three choices of opposite-vertex pair partition give three ordinary cube orbits.",
+      "quantifiers": "One permutation and one flip subset are existentially chosen and are required to reindex all vertices of the two specified labelings.",
+      "scope_and_credit": "Bhargava distinguishes the ordinary group on pages four and six to seven from the folded-cube symmetry group, and names the ordinary group in the second item on page twenty-nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension zero the final positivity guard excludes candidates. At dimension two the diagonal entry is the remaining fourth entry.",
+      "clause": "anchor-and-candidate-sum",
+      "conclusion": "The candidate condition is necessary for a valid labeling because its anchor can be moved to the empty subset and a two-coordinate face through it supplies the witnesses.",
+      "definitions": "The finite set B contains exactly the n distinct neighboring entries and excludes the anchor. A potential common sum is formed from one base square.",
+      "dependencies": "The candidate constraints use only finite sets and ring addition. The subsequent reconstruction image equality supplies the further validity test.",
+      "hypotheses": "Two different neighbor entries and one entry outside the anchor and its neighbor set are required as witnesses. This is possible for a valid full square in positive even dimension.",
+      "nonvacuity": "Every normalized labeling from a face-magic square with distinct entries yields a candidate sum equal to the sum of its four entries.",
+      "quantifiers": "The anchor is universally quantified among entries. Each candidate neighbor set and face sum is existentially chosen in the final criterion.",
+      "scope_and_credit": "This finite candidate enumeration is the formalization of the independent classification question, using the source face relation rather than claiming the source states this particular enumeration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset reconstructs the anchor, every singleton reconstructs its neighbor entry, and any two-element subset gives the corresponding diagonal value.",
+      "clause": "subset-reconstruction",
+      "conclusion": "The image equals the prescribed entry set. With equal finite domain and image sizes this gives distinct reconstructed labels, and the signed reconstruction enforces the common face sum.",
+      "definitions": "The signed reconstruction uses the subset cardinality, the sum of its elements, and the natural quotient of the cardinality by two as an integer coefficient for the common sum.",
+      "dependencies": "The fixed upstream integral signedFormula on lines seventy-five through seventy-eight and its face identity on lines eighty-eight through one hundred thirty-five have the same coefficients. Natural floor division is performed before the ring cast.",
+      "hypotheses": "An arbitrary unital ring suffices because all coefficients are integer multiples of its unit. The size of the neighbor set is the dimension and the entry-set cardinality is the corresponding power of two.",
+      "nonvacuity": "The image test can hold for the ordinary dimension-two example, where the four reconstructed values are the anchor, both neighbors, and the fourth entry.",
+      "quantifiers": "For each candidate pair the image condition evaluates every subset of its finite neighbor set, including the empty subset and the full neighbor set.",
+      "scope_and_credit": "Bhargava gives the face recurrence and a coordinate reconstruction using invertibility of two in Section Two. The integral-coordinate formula is credited to the separate TrureTuring module formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero has one forced labeling and therefore one orbit, fitting the false positivity condition. Positive even dimension starts at two.",
+      "clause": "classification-iff",
+      "conclusion": "The equivalence asserts both directions of the classification: multiple distinct ordinary symmetry orbits exactly when two distinct admissible pairs exist. The criterion depends on entries and addition.",
+      "definitions": "Each labeling must be face-magic with the prescribed entries. Distinct pairs are expressed by a differing neighbor set or a differing common face sum.",
+      "dependencies": "Normalizing the unique anchor to the empty subset leaves coordinate permutations. The neighbor set and face sum identify the normalized orbit by the reconstruction, and image equality supplies the labeling for a retained pair.",
+      "hypotheses": "The positivity guard ensures at least one face and hence a determined common face sum. Both retained pairs must satisfy all candidate and reconstruction conditions.",
+      "nonvacuity": "The paper Example Twenty-Five supplies two inequivalent labelings in characteristic seventeen with the same entries. The integer square example also witnesses the ordinary-orbit property.",
+      "quantifiers": "For every fixed input and every allowed anchor, the left side existentially quantifies two labelings and the right side existentially quantifies two candidate pairs.",
+      "scope_and_credit": "The result captures the face-magic primary question on page twenty-nine. The most-perfect parenthesis requires an extra antipodal condition explained by the manuscript, and the separately asked odd-dimensional case has its own record. The fixed upstream theorem provides reconstruction ingredients only.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension zero the prescribed set is a singleton. In characteristic two the signs and integer coefficients are interpreted in the ring without any division there.",
+      "clause": "ring-and-boundaries",
+      "conclusion": "The classification must work for every such ring and each appropriate even-dimensional entry set.",
+      "definitions": "Ring denotes a unital ring in Lean. Finset represents entries without multiplicity, and natural half-dimension permits the zero-dimensional cube.",
+      "dependencies": "Natural division in the reconstruction is applied only to the subset cardinality and then cast to the ring. This preserves the all-ring domain.",
+      "hypotheses": "No invertibility of two, field hypothesis, or positivity of characteristic is imposed by the second item of the source question.",
+      "nonvacuity": "The integer and characteristic-seventeen examples both satisfy the admitted ring domain. A zero-dimensional singleton exists in every ring.",
+      "quantifiers": "The ring and natural half-dimension are universally quantified, with no restriction on characteristic or commutativity of multiplication.",
+      "scope_and_credit": "The paper asks the ring-general classification on page twenty-nine. The source module problem in positive even characteristic is separately registered and solved.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "90d8d9d73eb6f5b17cf948a2b4d44fefe56b65018ccc739b22db1f5ea60d42bc",
+  "repository": "lean4human/L4H-20261211-060407-DEB6-MultipleOrbitsOfEvenDimensionalFaceMagicHypercubes",
+  "reviewer_operation": "site-review-eycj7zd-3i_jc-4cnGWwA9TZ65euVxqbde2pSsvipDo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version of Bhargava’s paper, printed page twenty-nine, Section Six subsection Two, second item opening question independently asks for the classification of size-prescribed entry sets that give multiple ordinary cube symmetry orbits. The frozen manuscript and Lean target preserve the all-ring domain, even dimensions, distinct entries, full labeling, common two-dimensional face sum and ordinary group action. The equivalence states an explicit finite test using integral reconstruction and arbitrary anchor, including the zero-dimensional boundary. The source paper defines the subset-labeled faces in equations One to Four and the ordinary cube symmetry on pages four and seven. Its own associativity condition on pages four and twenty-four supports the manuscript’s explicit qualification of the most-perfect parenthesis. The separate odd-dimensional and real-parameter recovery questions are outside this particular target. The auxiliary fixed upstream module declaration answers the first item and does not establish the orbit criterion.",
+  "source_digest": "72b5a97f910d45752ba1c464a3be1e617500651370ac7a909505288f8846e36f",
+  "target_id": "proposition"
+}
