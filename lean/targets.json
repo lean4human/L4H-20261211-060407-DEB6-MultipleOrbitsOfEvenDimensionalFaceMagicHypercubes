@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-060407-DEB6-MultipleOrbitsOfEvenDimensionalFaceMagicHypercubes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a ring $R$, a nonnegative integer $m$, and a subset $E\\subseteq R$ with $|E|=2^n$, where $n=2m$. Which such sets $E$ admit more than one $W(B_n)$-orbit of face-magic hypercubes with entry set $E$?\n\nWrite $[n]=\\{1,\\ldots,n\\}$ and label its subsets bijectively by $E$. A labeling $f$ is face-magic if there is a common sum $C\\in R$ such that\n$$f(S)+f(S\\cup\\{i\\})+f(S\\cup\\{j\\})+f(S\\cup\\{i,j\\})=C$$\nfor every $S\\subseteq[n]$ and all distinct $i,j\\in[n]\\setminus S$. The action of $W(B_n)$ reindexes the vertices by permutations of the coordinates and independent coordinate flips. In subset notation a reindexing has the form $S\\mapsto \\sigma(S)\\mathbin{\\triangle} U$ for a permutation $\\sigma$ of $[n]$ and a subset $U\\subseteq[n]$, where $\\triangle$ denotes symmetric difference.\n\nProve the following criterion in terms of the entries. Choose any $a\\in E$. For $m>0$, take $B\\subseteq E\\setminus\\{a\\}$ with $|B|=n$ and take a candidate sum $C=a+x+y+z$ with distinct $x,y\\in B$ and $z\\in E\\setminus(\\{a\\}\\cup B)$. Retain the pair $(B,C)$ exactly when\n$$\\left\\{(-1)^{|T|}\\left((1-|T|)a-\\sum_{t\\in T}t+\\left\\lfloor |T|/2\\right\\rfloor C\\right): T\\subseteq B\\right\\}=E.$$\nThe entries admit more than one orbit if and only if $m>0$ and at least two distinct pairs are retained. In dimension zero the single vertex has a unique labeling.\n\nThe paper's parenthesis also mentions most-perfect hypercubes. Its completeness condition imposes the same sum on all antipodal pairs. For example, over the integers the entry set $\\{1,2,3,4\\}$ in dimension two gives three ordinary face-magic orbits, of which one satisfies that condition.",
+          "title": "Multiple symmetry orbits of even-dimensional face-magic hypercubes",
+          "value": "An additive criterion for the prescribed entry sets with multiple cube-symmetry orbits, uniform over even dimensions and all rings."
+        },
+        "zh": {
+          "statement": "给定环 $R$、非负整数 $m$ 以及子集 $E\\subseteq R$，令 $n=2m$，并要求 $|E|=2^n$。哪些 $E$ 使得以 $E$ 为条目集的面幻超立方体在 $W(B_n)$ 的作用下有多个轨道？\n\n记 $[n]=\\{1,\\ldots,n\\}$，用 $E$ 的元素双射地标记 $[n]$ 的各子集。若存在共同的面和 $C\\in R$，使每个 $S\\subseteq[n]$ 和任意两个不同的 $i,j\\in[n]\\setminus S$ 均满足\n$$f(S)+f(S\\cup\\{i\\})+f(S\\cup\\{j\\})+f(S\\cup\\{i,j\\})=C,$$\n则称标记 $f$ 为面幻。群 $W(B_n)$ 通过坐标置换和逐坐标翻转作用于顶点。用子集表示时，顶点变换形如 $S\\mapsto \\sigma(S)\\mathbin{\\triangle} U$，其中 $\\sigma$ 为 $[n]$ 的一个置换，$U\\subseteq[n]$，$\\triangle$ 表示对称差。\n\n证明以下只依赖条目的判据。任取 $a\\in E$。当 $m>0$ 时，取 $B\\subseteq E\\setminus\\{a\\}$ 且 $|B|=n$，以 $C=a+x+y+z$ 为候选面和，其中 $x,y\\in B$ 互异，$z\\in E\\setminus(\\{a\\}\\cup B)$。恰在下式成立时保留 $(B,C)$：\n$$\\left\\{(-1)^{|T|}\\left((1-|T|)a-\\sum_{t\\in T}t+\\left\\lfloor |T|/2\\right\\rfloor C\\right): T\\subseteq B\\right\\}=E.$$\n存在多个轨道，当且仅当 $m>0$ 且保留了至少两个不同的数对。零维的唯一顶点只有一种标记。\n\n论文括注还提到最完美幻超立方体。其中的完全性要求每对反极顶点的条目有相同的配对和。例如在整数环中，二维条目集 $\\{1,2,3,4\\}$ 有三个通常的面幻轨道，其中一个满足完全性。",
+          "title": "偶维面幻超立方体的多轨道分类",
+          "value": "用加法判据刻画哪些指定条目集能产生多个立方体对称轨道，覆盖所有偶维与任意环。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Manjul Bhargava"
+        ],
+        "locator": "Section Six, subsection Two, opening question of the second item on printed page twenty-nine.",
+        "path": "README.md",
+        "prior_credit": "Manjul Bhargava posed the question and exhibited a case with more than one orbit in Example Twenty-Five. The subset test uses the integral reconstruction from the TrureTuring formalization of Bhargava’s separate module question.",
+        "revision": "957e4075ecac7f4bce831dafc03687ed03ca7c96",
+        "sha256": "72b5a97f910d45752ba1c464a3be1e617500651370ac7a909505288f8846e36f"
+      },
+      "state": "preparing",
+      "target_digest": "8e50648cf4692f0860308dc2cf492f46e53eef84eb2c9617b75d6f2fa4423c88"
+    }
+  }
 }
